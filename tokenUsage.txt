@@ -1,0 +1,3 @@
+--simple hello world prompt: 
+input_tokens: 18,
+output_tokens: 15
