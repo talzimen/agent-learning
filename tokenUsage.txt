@@ -1,3 +1,28 @@
 --simple hello world prompt: 
 input_tokens: 18,
 output_tokens: 15
+
+--2026-12-22: chat that remembers the conversation (no tools)
+question: "My name is ... Reply in one short sentence." then "What is my name? One short sentence."
+api_calls: 2
+input_tokens: 120 (44 + 76),
+output_tokens: 29 (19 + 10)
+
+--2026-12-22: first tool, get_weather (real weather API)
+question: "What's the weather in Tel Aviv?"
+api_calls: 2
+input_tokens: 1076 (469 + 607),
+output_tokens: 104 (54 + 50)
+
+--2026-12-27: tool routing + file tools (list_files, read_file, search_text)
+question: "What does this project do?"
+api_calls: 3
+input_tokens: 4415 (776 + 903 + 2736),
+output_tokens: 541 (48 + 195 + 298)
+
+--2026-12-27: prompt asks a question when a request is unclear + final answer without tools at the step limit
+question: "What does this project do?"
+api_calls: 3
+input_tokens: 5452 (793 + 996 + 3663),
+output_tokens: 622 (117 + 148 + 357)
+note: CLAUDE.md, which Claude read in this run, grew from 555 to 2642 characters since the last entry

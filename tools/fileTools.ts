@@ -48,7 +48,8 @@ export const searchText = (query: string): string => {
       if (isBlocked(entry.name)) continue;
       const fullPath = path.join(folder, entry.name);
 
-      if (entry.isDirectory()) searchFolder(fullPath); // look inside it too
+      if (entry.isDirectory())
+        searchFolder(fullPath); // look inside it too
       else if (entry.isFile() && fs.readFileSync(fullPath, "utf8").includes(query)) {
         matches.push(path.relative(ROOT, fullPath));
       }
