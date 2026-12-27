@@ -1,9 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import * as readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { weatherTool, getWeather } from "./weather.ts";
 import { BlockType, StopReason } from "./types.ts";
 import { handleStop, rejectToolCalls } from "./stopHandling.ts";
+import { runTool, tools } from "./tools/tools.ts";
 
 const MAX_STEPS = 10;
 const MAX_TOKENS = 2000;
@@ -19,7 +19,7 @@ const ask = async (): Promise<Anthropic.Message> => {
       model: "claude-haiku-5-5",
       max_tokens: MAX_TOKENS,
       system: "You are efficient with words.",
-      tools: [weatherTool],
+      tools: tools,
       messages,
     })
     .on("text", (text) => process.stdout.write(text));
@@ -61,9 +61,8 @@ for await (const line of readLine) {
       if (block.type !== BlockType.ToolUse) continue;
 
       try {
-        const { city } = block.input as { city: string };
-        const result = getWeather(city);
-        console.log(`  → get_weather("${city}") ← ${result}`);
+        const result = runTool(block.name, block.input);
+        console.log(`  → ${block.name}(${JSON.stringify(block.input)}) ← ${result.slice(0, 100)}`);
         toolResults.push({ type: BlockType.ToolResult, tool_use_id: block.id, content: result });
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);

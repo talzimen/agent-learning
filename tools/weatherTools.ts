@@ -18,6 +18,6 @@ export const weatherTool: Anthropic.Tool = {
 };
 
 export const getWeather = (city: string): string => {
-  if (city === "Atlantis") throw new Error(`City not found: ${city}`); 
+  if (city === "Atlantis") throw new Error(`City not found: ${city}`);
   return JSON.stringify({ location: city, temperature_c: 24, conditions: "sunny" });
 };

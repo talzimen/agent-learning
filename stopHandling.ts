@@ -30,7 +30,7 @@ export const handleStop = (
 ): void => {
   switch (response.stop_reason) {
     case StopReason.EndTurn:
-    case StopReason.ToolUse: 
+    case StopReason.ToolUse:
       break;
 
     case StopReason.MaxTokens:
